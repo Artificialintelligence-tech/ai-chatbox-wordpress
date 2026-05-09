@@ -1,0 +1,47 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Build artefacts / deployables
+*.zip
+*.tar.gz
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Secrets — never commit
+.env
+.env.*
+secrets.json
+*.pem
+*.key
+
+# WordPress local-dev junk (defensive)
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+
+# Node (defensive — no node here, but in case anyone adds tooling later)
+node_modules/
+
+# Python virtualenvs (defensive)
+.venv/
+venv/
+__pycache__/
+*.pyc

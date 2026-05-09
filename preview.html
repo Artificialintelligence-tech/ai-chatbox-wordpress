@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Chatbox — Preview (Artificial Intelligence Technologies)</title>
+<link rel="stylesheet" href="ai-chatbox/assets/chatbox.css" />
+<style>
+    :root { --brand: #1e40af; --brand-2: #3b82f6; }
+    * { box-sizing: border-box; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+        margin: 0;
+        color: #0f172a;
+        line-height: 1.6;
+        background: #f8fafc;
+    }
+    .hero {
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        color: #fff;
+        padding: 80px 24px 64px;
+        text-align: center;
+    }
+    .hero .robot { font-size: 48px; margin-bottom: 12px; }
+    .hero h1 { font-size: 36px; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .hero p { font-size: 17px; opacity: 0.95; max-width: 600px; margin: 0 auto 28px; }
+    .hero .cta {
+        display: inline-block; background: #fff; color: var(--brand);
+        padding: 14px 28px; border-radius: 999px; font-weight: 600;
+        text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .container { max-width: 760px; margin: -32px auto 0; padding: 0 24px 80px; position: relative; }
+    .card {
+        background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+        padding: 22px 24px; margin-bottom: 14px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--brand); }
+    .card p { margin: 0; color: #475569; font-size: 14px; }
+    code { background: #eef2ff; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: var(--brand); }
+    .pill {
+        display: inline-block; background: #dbeafe; color: var(--brand);
+        font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+        margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+</style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="robot">🤖</div>
+    <h1>AI Chatbox — Live Preview</h1>
+    <p>Themed for Artificial Intelligence Technologies. Click the floating button in the bottom-right to try the chatbox.</p>
+    <a class="cta" href="#features">See how it works ↓</a>
+</section>
+
+<div class="container" id="features">
+    <div class="card">
+        <span class="pill">Brand-matched</span>
+        <h3>Floating 🤖 bubble</h3>
+        <p>Same robot mark used across your homepage and footer. Soft pulsing ring draws the eye without being noisy. Sits in the bottom-right of every page.</p>
+    </div>
+    <div class="card">
+        <span class="pill">On-brand colours</span>
+        <h3>Deep navy → vibrant blue gradient</h3>
+        <p>Matches the AI-tech feel of your hero section. Header, send button, and user messages all use the same gradient. Accent colour configurable from the WordPress admin.</p>
+    </div>
+    <div class="card">
+        <span class="pill">Voice</span>
+        <h3>UK English, no jargon, no pressure</h3>
+        <p>System prompt frames the bot as your assistant — pointing visitors to the free 30-minute Calendly assessment, your AI tool reviews, and the blog. Will never invent prices.</p>
+    </div>
+    <div class="card">
+        <span class="pill">Quick replies</span>
+        <h3>Starter chips for common questions</h3>
+        <p>"What services do you offer?", "How does the free assessment work?", "Recommend AI tools", and a direct "Book a free assessment" chip that opens your Calendly link.</p>
+    </div>
+    <div class="card">
+        <span class="pill">Secure</span>
+        <h3>API key stays on your server</h3>
+        <p>The widget calls <code>/wp-admin/admin-ajax.php</code>. The plugin proxies to OpenAI server-side using the key you save in <strong>Settings → AI Chatbox</strong>. Rate-limited to 20 messages per IP per hour.</p>
+    </div>
+    <div class="card">
+        <span class="pill">New in v1.2</span>
+        <h3>Lead capture → Supabase</h3>
+        <p>Click <strong>📧 Leave your details</strong> at the bottom of the chat panel to see the contact form. On the live site, submitted leads are POSTed straight to your Supabase table (and into your Streamlit dashboard). The AI also triggers the form automatically when it detects buying intent.</p>
+    </div>
+</div>
+
+<!-- Preview-mode config: AJAX URL is empty, so the widget falls back to a canned reply. -->
+<script>
+    window.AI_CHATBOX = {
+        ajaxUrl: '',
+        nonce: '',
+        businessName: '🤖 Artificial Intelligence Technologies',
+        welcomeMsg: "👋 Hi, I'm the AI Tech assistant. Ask me anything about our services, AI tool recommendations, or how we help UK small businesses — or book a free 30-minute assessment whenever you're ready.",
+        accentColor: '#1e40af',
+        bookingUrl: 'https://calendly.com/contact-artificialintelligence-tech',
+        leadsEnabled: true,
+        quickReplies: [
+            'What services do you offer?',
+            'How does the free assessment work?',
+            'Recommend AI tools for my business',
+            'Book a free assessment'
+        ]
+    };
+</script>
+<div id="ai-chatbox-root"></div>
+<script src="ai-chatbox/assets/chatbox.js"></script>
+
+</body>
+</html>
