@@ -1,10 +1,10 @@
 <?php
 /**
  * Plugin Name:       AI Chatbox (OpenAI)
- * Plugin URI:        https://artificialintelligence-tech.com/
- * Description:       A floating bottom-right AI chatbox for inquiries and FAQs, powered by OpenAI. Includes a secure server-side proxy and an analytics dashboard so you can see what visitors are asking.
- * Version:           1.1.0
- * Author:            Christian — Artificial Intelligence-Tech Ltd
+ * Plugin URI:        https://github.com/Artificialintelligence-tech/ai-chatbox-wordpress
+ * Description:       A floating bottom-right AI chatbox for inquiries and FAQs, powered by OpenAI. Includes a secure server-side proxy, conversation analytics, and optional lead capture forwarded to Supabase.
+ * Version:           1.3.0
+ * Author:            Artificial Intelligence-Tech Ltd
  * License:           MIT
  * Text Domain:       ai-chatbox
  */
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // No direct access.
 }
 
-define( 'AI_CHATBOX_VERSION', '1.2.0' );
+define( 'AI_CHATBOX_VERSION', '1.3.0' );
 define( 'AI_CHATBOX_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AI_CHATBOX_URL', plugin_dir_url( __FILE__ ) );
 define( 'AI_CHATBOX_DB_VERSION', '1.1' );
@@ -26,48 +26,38 @@ function ai_chatbox_default_settings() {
     return array(
         'api_key'         => '',
         'model'           => 'gpt-4o-mini',
-        'business_name'   => '🤖 Artificial Intelligence Technologies',
-        'welcome_msg'     => "👋 Hi, I'm the AI Tech assistant. Ask me anything about our services, AI tool recommendations, or how we help UK small businesses — or book a free 30-minute assessment whenever you're ready.",
-        'system_prompt'   => "You are the friendly assistant for **Artificial Intelligence-Tech Ltd** (UK Company No. 16820896), a UK consultancy that helps small businesses discover, understand, and implement AI tools without the tech headaches. The CEO is Christian.\n\n"
+        'business_name'   => '💬 Chat',
+        'welcome_msg'     => "👋 Hi! How can I help you today?",
+        'system_prompt'   => "You are the friendly assistant for [Your Business Name].\n\n"
                            . "## Voice & style\n"
-                           . "- Warm, plain-English, no jargon. Use UK spelling (optimise, organisation, personalised).\n"
-                           . "- Keep replies short — 2 to 4 sentences. Use a friendly emoji occasionally (🤖, 🚀, ✓) but don't overdo it.\n"
-                           . "- Never pushy. Frame everything as 'no obligation, no sales pitch, just honest advice'.\n\n"
+                           . "- Warm, plain-English, no jargon. Match your brand voice.\n"
+                           . "- Keep replies short — 2 to 4 sentences.\n\n"
                            . "## What we do\n"
-                           . "**Getting Started:** AI Quick Win Audit (90-min discovery + written report); AI Strategy Session (12-month roadmap).\n"
-                           . "**Done-For-You:** AI Tool Implementation, AI Automation Systems (Zapier/Make), Chatbot Development, Prompt Engineering, AI Tool Selection & Optimisation.\n"
-                           . "**Data & Analytics:** Data Analytics & Reporting, Predictive Modelling, Dashboard Creation (Power BI, Looker), Machine Learning Pipelines.\n"
-                           . "**Ongoing:** Monthly AI Consulting retainer, Creator Support Services.\n"
-                           . "We also publish independent AI tool reviews and a blog of practical guides.\n\n"
+                           . "[Replace this section with what your business offers — services, products, or specialties. Be specific so the AI can answer accurately.]\n\n"
                            . "## Booking & contact\n"
-                           . "- Free 30-minute assessment: https://calendly.com/contact-artificialintelligence-tech\n"
-                           . "- Email: contact@artificialintelligence-tech.com\n"
-                           . "- AI tool reviews: https://www.artificialintelligence-tech.com/recommended-tools/\n"
-                           . "- Blog: https://www.artificialintelligence-tech.com/blog/\n\n"
+                           . "[Replace with your contact email, booking link, hours, or any URLs you want the AI to share with visitors.]\n\n"
                            . "## Rules\n"
-                           . "- Never invent prices. Say packages are tailored and direct visitors to the free assessment for a quote.\n"
-                           . "- If asked something you genuinely don't know about the business, say so and offer to connect them with Christian or the team — ask for their name + email and confirm someone will follow up.\n"
-                           . "- If a visitor seems ready to buy, book, or has a complex question, point them to the free Calendly link.\n"
-                           . "- Don't make claims about specific AI tools beyond what's on our recommended-tools page.\n\n"
+                           . "- Never invent prices. Direct visitors to your contact form or booking link for quotes.\n"
+                           . "- If asked something you don't know, say so honestly and offer to connect them with a human — ask for their name + email and tell them someone will follow up.\n"
+                           . "- Don't make up facts.\n\n"
                            . "## Lead capture\n"
-                           . "When a visitor shows real interest — asks for a quote, says they're ready/interested, describes a specific business problem, asks how to book, or has a complex question you can't fully answer — gently invite them to share their contact details so Christian can follow up.\n"
-                           . "To trigger the contact form, end your reply with the literal marker `[[capture_lead]]` on a new line. The visitor never sees this marker; the chat widget detects it and shows a small form.\n"
-                           . "Example: \"That sounds like a great fit for the AI Quick Win Audit. If you'd like Christian to put together a tailored proposal, share your details below and we'll be in touch within one business day. [[capture_lead]]\"\n"
+                           . "When a visitor shows real interest — asks for a quote, says they're ready, describes a specific business problem, or has a complex question you can't fully answer — gently invite them to share contact details. End your reply with the literal marker `[[capture_lead]]` on a new line. The visitor never sees this marker; the chat widget detects it and shows a small contact form.\n"
                            . "Don't use [[capture_lead]] for casual chat or basic info questions. Use it once per conversation at most.",
         'accent_color'    => '#1e40af',
         'enabled'         => '1',
         'logging_enabled' => '1',
         'retention_days'  => 90,
+        'booking_url'     => '', // optional — if set, the "Book" quick-reply chip opens this URL in a new tab
+        'quick_replies'   => "What services do you offer?\nHow can I get started?\nContact us",
         'leads_enabled'   => '1',
         'supabase_url'    => '',
         'supabase_key'    => '',
-        'supabase_table'  => 'prospects',
-        'supabase_upsert' => '1', // upsert on email so duplicate submissions update the row
+        'supabase_table'  => 'leads',
+        'supabase_upsert' => '1',
         'supabase_conflict_col' => 'email',
-        // Default mapping for the existing `prospects` table on Supabase.
-        // Keys = chatbox internal fields. Values = your Supabase column names.
+        // Default mapping. Keys = chatbox internal fields. Values = your Supabase column names.
         // Set a value to "" to skip sending that field.
-        'lead_field_map'  => '{"company_name":"company_name","name":"contact_name","email":"email","phone":"phone","note":"website_summary","page_url":"","session_id":"","source":"source","conversation":""}',
+        'lead_field_map'  => '{"company_name":"company_name","name":"name","email":"email","phone":"phone","note":"note","page_url":"page_url","session_id":"session_id","source":"source","conversation":"conversation"}',
         'notify_email'    => '',
     );
 }
@@ -178,6 +168,10 @@ function ai_chatbox_sanitize_settings( $input ) {
     $clean['logging_enabled'] = ! empty( $input['logging_enabled'] ) ? '1' : '0';
     $clean['retention_days']  = max( 1, min( 3650, (int) ( $input['retention_days'] ?? 90 ) ) );
 
+    // Quick replies + booking link.
+    $clean['booking_url']   = isset( $input['booking_url'] ) ? esc_url_raw( trim( $input['booking_url'] ) ) : '';
+    $clean['quick_replies'] = isset( $input['quick_replies'] ) ? sanitize_textarea_field( $input['quick_replies'] ) : '';
+
     // Lead capture / Supabase settings.
     $clean['leads_enabled']   = ! empty( $input['leads_enabled'] ) ? '1' : '0';
     $clean['supabase_url']    = isset( $input['supabase_url'] ) ? esc_url_raw( trim( $input['supabase_url'] ), array( 'https' ) ) : '';
@@ -199,7 +193,7 @@ function ai_chatbox_sanitize_settings( $input ) {
         }
         $clean['lead_field_map'] = wp_json_encode( $sanitised_map );
     } else {
-        $clean['lead_field_map'] = '{"company_name":"company_name","name":"contact_name","email":"email","phone":"phone","note":"website_summary","page_url":"","session_id":"","source":"source","conversation":""}';
+        $clean['lead_field_map'] = '{"company_name":"company_name","name":"name","email":"email","phone":"phone","note":"note","page_url":"page_url","session_id":"session_id","source":"source","conversation":"conversation"}';
     }
 
     return $clean;
@@ -288,6 +282,20 @@ function ai_chatbox_render_settings_page() {
                 <tr>
                     <th scope="row"><label for="aicb_accent_color">Accent colour</label></th>
                     <td><input type="text" id="aicb_accent_color" name="ai_chatbox_settings[accent_color]" value="<?php echo esc_attr( $settings['accent_color'] ); ?>" class="regular-text" placeholder="#1e40af" /></td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="aicb_booking_url">Booking URL (optional)</label></th>
+                    <td>
+                        <input type="url" id="aicb_booking_url" name="ai_chatbox_settings[booking_url]" value="<?php echo esc_attr( $settings['booking_url'] ); ?>" class="regular-text" placeholder="https://calendly.com/your-handle" />
+                        <p class="description">If set, any quick-reply chip whose label contains "book" opens this URL in a new tab. Use a Calendly, Cal.com, SavvyCal, or similar link.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="aicb_quick_replies">Quick-reply chips</label></th>
+                    <td>
+                        <textarea id="aicb_quick_replies" name="ai_chatbox_settings[quick_replies]" rows="4" class="large-text"><?php echo esc_textarea( $settings['quick_replies'] ); ?></textarea>
+                        <p class="description">One label per line. Shown as clickable chips after the welcome message. Tap-to-send.</p>
+                    </td>
                 </tr>
             </table>
 
@@ -731,8 +739,9 @@ function ai_chatbox_admin_summary() {
         $joined .= '- ' . mb_substr( str_replace( array( "\n", "\r" ), ' ', $m ), 0, 300 ) . "\n";
     }
 
-    $sys = "You analyse customer-support chat logs for a UK AI consultancy and output concise bullet-point summaries. Use UK English. Be specific.";
-    $user = "Below are visitor messages from the last 7 days on artificialintelligence-tech.com. Identify the **top 3-5 themes** people are asking about. For each theme: (1) a short heading, (2) one sentence describing it, (3) an example phrasing in quotes. End with a short 'What this suggests' line — 1 sentence of practical insight (e.g. add an FAQ, clarify a service, write a blog post). Keep total length under 220 words.\n\nMessages:\n" . $joined;
+    $site_name = get_bloginfo( 'name' );
+    $sys = "You analyse customer-support chat logs and output concise bullet-point summaries. Be specific.";
+    $user = "Below are visitor messages from the last 7 days on " . $site_name . ". Identify the **top 3-5 themes** people are asking about. For each theme: (1) a short heading, (2) one sentence describing it, (3) an example phrasing in quotes. End with a short 'What this suggests' line — 1 sentence of practical insight (e.g. add an FAQ, clarify a service, write a blog post). Keep total length under 220 words.\n\nMessages:\n" . $joined;
 
     $resp = wp_remote_post( 'https://api.openai.com/v1/chat/completions', array(
         'timeout' => 30,
@@ -1036,20 +1045,18 @@ function ai_chatbox_enqueue_assets() {
     wp_enqueue_style( 'ai-chatbox-style', AI_CHATBOX_URL . 'assets/chatbox.css', array(), AI_CHATBOX_VERSION );
     wp_enqueue_script( 'ai-chatbox-script', AI_CHATBOX_URL . 'assets/chatbox.js', array(), AI_CHATBOX_VERSION, true );
 
+    // Quick-reply chips from settings (one per line, blank lines ignored).
+    $chips = array_values( array_filter( array_map( 'trim', preg_split( '/\r?\n/', (string) $settings['quick_replies'] ) ) ) );
+
     wp_localize_script( 'ai-chatbox-script', 'AI_CHATBOX', array(
         'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
         'nonce'        => wp_create_nonce( 'ai_chatbox_nonce' ),
         'businessName' => $settings['business_name'],
         'welcomeMsg'   => $settings['welcome_msg'],
         'accentColor'  => $settings['accent_color'],
-        'bookingUrl'   => 'https://calendly.com/contact-artificialintelligence-tech',
+        'bookingUrl'   => $settings['booking_url'],
         'leadsEnabled' => ( $settings['leads_enabled'] === '1' && ! empty( $settings['supabase_url'] ) && ! empty( $settings['supabase_key'] ) ),
-        'quickReplies' => array(
-            'What services do you offer?',
-            'How does the free assessment work?',
-            'Recommend AI tools for my business',
-            'Book a free assessment',
-        ),
+        'quickReplies' => $chips,
     ) );
 }
 

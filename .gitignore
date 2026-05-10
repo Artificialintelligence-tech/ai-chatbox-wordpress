@@ -45,3 +45,6 @@ node_modules/
 venv/
 __pycache__/
 *.pyc
+
+# Local-only config (production prompts, brand defaults — keep off the public repo)
+.local/

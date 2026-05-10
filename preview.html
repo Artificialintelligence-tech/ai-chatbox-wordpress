@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI Chatbox — Preview (Artificial Intelligence Technologies)</title>
+<title>AI Chatbox — Preview</title>
 <link rel="stylesheet" href="ai-chatbox/assets/chatbox.css" />
 <style>
     :root { --brand: #1e40af; --brand-2: #3b82f6; }
@@ -50,30 +50,30 @@
 <section class="hero">
     <div class="robot">🤖</div>
     <h1>AI Chatbox — Live Preview</h1>
-    <p>Themed for Artificial Intelligence Technologies. Click the floating button in the bottom-right to try the chatbox.</p>
+    <p>An OpenAI-powered chat widget for WordPress with conversation analytics and Supabase lead capture. Click the floating bubble in the bottom-right to try it.</p>
     <a class="cta" href="#features">See how it works ↓</a>
 </section>
 
 <div class="container" id="features">
     <div class="card">
-        <span class="pill">Brand-matched</span>
-        <h3>Floating 🤖 bubble</h3>
-        <p>Same robot mark used across your homepage and footer. Soft pulsing ring draws the eye without being noisy. Sits in the bottom-right of every page.</p>
+        <span class="pill">Floating UI</span>
+        <h3>Bottom-right bubble</h3>
+        <p>A circular launcher with a soft pulsing ring sits in the corner of every page. Click to open a 380×580 chat panel on desktop, full-screen on mobile.</p>
     </div>
     <div class="card">
-        <span class="pill">On-brand colours</span>
-        <h3>Deep navy → vibrant blue gradient</h3>
-        <p>Matches the AI-tech feel of your hero section. Header, send button, and user messages all use the same gradient. Accent colour configurable from the WordPress admin.</p>
+        <span class="pill">Theming</span>
+        <h3>Custom accent colour</h3>
+        <p>One setting drives the gradient on the bubble, header, send button, and user message bubbles. Match any brand in seconds.</p>
     </div>
     <div class="card">
         <span class="pill">Voice</span>
-        <h3>UK English, no jargon, no pressure</h3>
-        <p>System prompt frames the bot as your assistant — pointing visitors to the free 30-minute Calendly assessment, your AI tool reviews, and the blog. Will never invent prices.</p>
+        <h3>Customisable system prompt</h3>
+        <p>Edit a single textarea in WordPress admin to control the bot's identity, tone, knowledge, and rules — including which moments should trigger the contact form.</p>
     </div>
     <div class="card">
         <span class="pill">Quick replies</span>
-        <h3>Starter chips for common questions</h3>
-        <p>"What services do you offer?", "How does the free assessment work?", "Recommend AI tools", and a direct "Book a free assessment" chip that opens your Calendly link.</p>
+        <h3>Configurable starter chips</h3>
+        <p>Set one-line chip labels in admin. Visitors can tap them to send a message instantly. Any chip whose label contains "book" can be wired to open your Calendly / Cal.com link.</p>
     </div>
     <div class="card">
         <span class="pill">Secure</span>
@@ -81,9 +81,14 @@
         <p>The widget calls <code>/wp-admin/admin-ajax.php</code>. The plugin proxies to OpenAI server-side using the key you save in <strong>Settings → AI Chatbox</strong>. Rate-limited to 20 messages per IP per hour.</p>
     </div>
     <div class="card">
-        <span class="pill">New in v1.2</span>
-        <h3>Lead capture → Supabase</h3>
-        <p>Click <strong>📧 Leave your details</strong> at the bottom of the chat panel to see the contact form. On the live site, submitted leads are POSTed straight to your Supabase table (and into your Streamlit dashboard). The AI also triggers the form automatically when it detects buying intent.</p>
+        <span class="pill">Analytics</span>
+        <h3>Insights dashboard</h3>
+        <p>An admin page in WordPress shows total messages, daily volume, top keywords, and a "Generate AI summary" button that asks OpenAI to identify the top themes from the last 7 days of visitor questions.</p>
+    </div>
+    <div class="card">
+        <span class="pill">Lead capture</span>
+        <h3>Supabase forwarding</h3>
+        <p>Click <strong>📧 Leave your details</strong> at the bottom of the chat panel to see the contact form. Submissions POST directly to your Supabase REST API with configurable field mapping. The bot can also auto-trigger the form when it detects buying intent.</p>
     </div>
 </div>
 
@@ -92,16 +97,15 @@
     window.AI_CHATBOX = {
         ajaxUrl: '',
         nonce: '',
-        businessName: '🤖 Artificial Intelligence Technologies',
-        welcomeMsg: "👋 Hi, I'm the AI Tech assistant. Ask me anything about our services, AI tool recommendations, or how we help UK small businesses — or book a free 30-minute assessment whenever you're ready.",
+        businessName: '💬 Demo Chat',
+        welcomeMsg: "👋 Hi! How can I help you today? (This is a static preview — replies are simulated.)",
         accentColor: '#1e40af',
-        bookingUrl: 'https://calendly.com/contact-artificialintelligence-tech',
+        bookingUrl: '',
         leadsEnabled: true,
         quickReplies: [
             'What services do you offer?',
-            'How does the free assessment work?',
-            'Recommend AI tools for my business',
-            'Book a free assessment'
+            'How can I get started?',
+            'Contact us'
         ]
     };
 </script>

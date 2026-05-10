@@ -10,20 +10,17 @@
     var CFG = window.AI_CHATBOX || {};
     var ROOT_ID = 'ai-chatbox-root';
 
-    var BUSINESS = CFG.businessName || '🤖 Artificial Intelligence Technologies';
-    var WELCOME = CFG.welcomeMsg || "👋 Hi, I'm the AI Tech assistant. Ask me anything about our services or AI tool recommendations.";
+    var BUSINESS = CFG.businessName || '💬 Chat';
+    var WELCOME = CFG.welcomeMsg || "👋 Hi! How can I help you today?";
     var ACCENT = CFG.accentColor || '#1e40af';
     var AJAX_URL = CFG.ajaxUrl || '';
     var NONCE = CFG.nonce || '';
-    var BOOKING_URL = CFG.bookingUrl || 'https://calendly.com/contact-artificialintelligence-tech';
+    var BOOKING_URL = CFG.bookingUrl || '';
     var LEADS_ENABLED = CFG.leadsEnabled !== false;
 
-    var QUICK_REPLIES = CFG.quickReplies || [
-        'What services do you offer?',
-        'How does the free assessment work?',
-        'Recommend AI tools for my business',
-        'Book a free assessment'
-    ];
+    var QUICK_REPLIES = (Array.isArray(CFG.quickReplies) && CFG.quickReplies.length)
+        ? CFG.quickReplies
+        : ['What services do you offer?', 'How can I get started?', 'Contact us'];
 
     // Conversation kept in memory only — wiped on page reload.
     var conversation = [];
@@ -205,7 +202,9 @@
                 btn.className = 'aicb-chip';
                 btn.textContent = label;
                 btn.addEventListener('click', function () {
-                    if (label.toLowerCase().indexOf('book') !== -1 && BOOKING_URL) {
+                    // If a "book"-style chip is clicked AND a booking URL is configured, open it.
+                    // Otherwise, just send the chip label as a chat message.
+                    if (BOOKING_URL && label.toLowerCase().indexOf('book') !== -1) {
                         window.open(BOOKING_URL, '_blank', 'noopener'); return;
                     }
                     sendUserMessage(label);
